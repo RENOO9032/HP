@@ -93,11 +93,16 @@ const personJsonLd = {
   },
   knowsAbout: [
     "Medicine",
+    "Emergency medicine",
     "Quantum sensing",
+    "Nitrogen-vacancy centers in diamond",
     "Fluorescent nanodiamonds",
     "T1 relaxometry",
     "Bone remodeling",
+    "Osteoclast biology",
+    "Reactive oxygen species",
     "Drug discovery",
+    "Preclinical efficacy evaluation",
   ],
   sameAs: publishedSocials.map((social) => social.href),
 };

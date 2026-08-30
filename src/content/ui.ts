@@ -120,15 +120,27 @@ export const ui = {
   planetLabel: { ja: "惑星", en: "Planet" },
   progress: { ja: "訪問状況", en: "Progress" },
   profilePageLead: {
-    ja: "3Dを使わない完全なプロフィールです。宇宙旅行版と同じ内容を、上から順に読むことができます。",
-    en: "The complete profile, without 3D. It contains the same content as the space journey, in reading order.",
+    ja: "3Dを使わない完全なプロフィールです。宇宙旅行版の内容に加えて、来歴・物理・創薬テック・関心ごとを詳しく書いています。",
+    en: "The complete profile, without 3D. It carries everything from the space journey, plus fuller sections on background, physics, drug discovery tech, and interests.",
   },
+  contents: { ja: "目次", en: "Contents" },
   timeline: { ja: "Timeline", en: "Timeline" },
   contactLead: {
     ja: "研究、共同実験、技術顧問、製薬企業とのPoC、起業や資金調達。どの入口からでも歓迎です。",
     en: "Research, joint experiments, technical advisory, PoCs with pharmaceutical companies, founding and fundraising — any door works.",
   },
   emailLabel: { ja: "メール", en: "Email" },
+  contactHeading: { ja: "連絡先", en: "Contact" },
+  sns: { ja: "SNS", en: "Social" },
+  snsLead: {
+    ja: "場所によって書いていることが違います。用件に近いところから声をかけてください。",
+    en: "Each account carries something different. Start from whichever is closest to your reason for writing.",
+  },
+  snsPreparing: { ja: "準備中", en: "Coming soon" },
+  snsPreparingNote: {
+    ja: "公開しているアカウントだけをリンクにしています。準備中のものは、URLが決まり次第ここに出します。",
+    en: "Only accounts that are live are linked here. The ones marked as coming soon will appear once their URLs are settled.",
+  },
 } satisfies Record<string, LocalizedText>;
 
 export type UiKey = keyof typeof ui;

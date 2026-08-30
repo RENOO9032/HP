@@ -51,7 +51,7 @@ npx tsc --noEmit
 | 自由操縦 | `/#flight` | 宇宙船を自分で操縦して惑星まで飛ぶ。接舷すると本文が開く |
 | 自動航行 | `/#map` | 星系マップから惑星を選ぶと、1.5〜2.5秒で自動航行する |
 | 途中で乗り換え | — | 自動航行中に「ここから操縦」を押すと、**いまいる場所から**操縦に移れる |
-| Quick Profile | `/profile` | 3Dを一切使わない通常のHTMLページ。全情報がここにある |
+| Quick Profile | `/profile` | 3Dを一切使わない通常のHTMLページ。全情報がここにある。目次から各セクションへ飛べる |
 
 各惑星は `/#origin` `/#medicine` `/#fracture` `/#quantum` `/#venture` `/#horizon` で直接開ける。
 ブラウザの戻る・進むも機能する。
@@ -215,6 +215,30 @@ PC 2.0 / スマホ 1.5 に上げた。そのかわり `PerformanceMonitor`（dre
 宇宙の画づくりで Bloom の有無は決定的なため追加した。
 `prefers-reduced-motion` と低性能端末では丸ごと無効になる。
 
+### 9. `/profile` を要件より厚くした
+
+要件 §7.4 の掲載順（About → Medicine → Research Question →
+Quantum Sensing Project → Venture Vision → Timeline → Contact）はそのまま残しつつ、
+あいだに **来歴 / 物理 / 関心ごと** を足し、末尾に **SNS** を独立したセクションとして置いた。
+惑星（`planets.ts`）が物語として読ませる場所なのに対して、
+`/profile` は「この人が何をやっていて、何を持っていて、どこへ連絡すればよいか」を
+順番に確認できる場所にしている。そのため本文の重複を恐れず、
+惑星より一段詳しい説明をこちらに置いている。
+
+セクションは `src/content/profile.ts` の `profileSections` に配列として並んでいるだけで、
+ページ側（`src/app/profile/page.tsx`）は順番どおりに描画する。
+足すときは同じ形のオブジェクトを増やせばよく、目次にも自動で載る。
+
+| フィールド | 役割 |
+|---|---|
+| `heading` | 見出し。日本語表示では英語名も小さく併記される（`SNS` のように日本語側が英字のときは省略） |
+| `lead` | 見出し直下の1行。急いで読む相手はここだけで筋がわかる |
+| `paragraphs` | 本文 |
+| `bullets` | 箇条書き（`— ` 付き） |
+| `highlights` | 「項目: 説明」の定義リスト。用語解説や事実の一覧に使う |
+| `note` | 断定を避けるための注記。研究計画・構想段階であることを明示する |
+| `accentColor` | 見出しの点の色。要件 §4.4 のパレットから選ぶ |
+
 ---
 
 ## ディレクトリ構成
@@ -265,9 +289,9 @@ src/
 | ファイル | 内容 |
 |---|---|
 | `planets.ts` | 6惑星の本文（要件 §6） |
-| `profile.ts` | 名前・肩書き・`/profile` の各セクション |
+| `profile.ts` | 名前・肩書き・`/profile` の各セクション・連絡時の案内（`contactGuide`） |
 | `timeline.ts` | 経歴の並び |
-| `socials.ts` | メールアドレス・SNS・ドメイン |
+| `socials.ts` | メールアドレス・SNS（`purpose` に「そこで何を書くか」を書く）・ドメイン |
 | `ui.ts` | ボタンなどのUI文言 |
 | `discoveries.ts` | 宇宙に隠した発見物（世界観のテキストのみ） |
 | `villagers.ts` | 住人の名前・説明・セリフ・振る舞い |
@@ -284,7 +308,7 @@ src/
 
 - [ ] `src/content/socials.ts` の `contactEmail` — いまは `carai@cocarai.com` を仮置きしている。公開してよいアドレスか確認する
 - [ ] `src/content/socials.ts` の `siteUrl` — 実際に使うドメインへ差し替える（metadata / sitemap / OGP が参照する）
-- [ ] `src/content/socials.ts` の LinkedIn / X / Google Scholar — URLを入れて `published: true` にすると表示される
+- [ ] `src/content/socials.ts` の LinkedIn / X / Google Scholar — `href` にURLを入れて `published: true` にするとリンクになる。それまでは `/profile` のSNSセクションに「準備中」と出る。`purpose`（そこで何を書くアカウントか）はURLが未確定でも先に書いてよい
 - [ ] 日本語の氏名表記 — 漢字表記を勝手に作らないため、現在はローマ字 `RENTARO HAYASHI` のみ。必要なら `src/content/profile.ts` の `name` に追加する
 - [ ] 学年・卒業予定時期 — 現在は「在学中」相当の表現にとどめている（`planets.ts` の medicine / `profile.ts`）
 - [ ] 所属研究室・指導教員名の掲載可否
@@ -306,7 +330,7 @@ src/
 | FR-04 | 自動航行 | ✅ 2.2秒・スキップ可 |
 | FR-05 | 惑星詳細 | ✅ 本文はすべてHTML |
 | FR-06 | 進行状況 | ✅ 進行ドット・訪問済みチェック・航路の線 |
-| FR-07 | Quick Profile | ✅ `/profile`（クライアントJS不要） |
+| FR-07 | Quick Profile | ✅ `/profile`（クライアントJS不要）。§7.4 の掲載順に加えて 来歴 / 物理 / 関心ごと / SNS を追加 |
 | FR-08 | JP/EN | ✅ `?lang=en` とlocalStorageで保持 |
 | FR-09 | Deep Link | ✅ ハッシュ＋pushState、戻る/進む対応 |
 | FR-10 | Reduced Motion | ✅ ワープ→クロスフェード、回転・粒子を抑制 |

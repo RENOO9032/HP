@@ -64,14 +64,31 @@ export type TimelineEntry = {
 export type SocialLink = {
   id: string;
   label: string;
+  /** 表示用のハンドル。未確定のあいだは省略する */
+  handle?: string;
   href: string;
-  /** URL が未確定のものは false にしておき、UI から自動的に隠す */
+  /** そのアカウントで何を書くのかの説明。URLが未確定でも先に書ける */
+  purpose: LocalizedText;
+  /** URL が未確定のものは false にしておく（リンクにはせず「準備中」と表示する） */
   published: boolean;
+};
+
+/** 「項目: 説明」の形で短く並べる補足。用語解説や事実の一覧に使う */
+export type ProfileHighlight = {
+  label: LocalizedText;
+  detail: LocalizedText;
 };
 
 export type ProfileSection = {
   id: string;
   heading: LocalizedText;
+  /** 見出しの直下に置く1行の要約。急いで読む相手はここだけで筋がわかる */
+  lead?: LocalizedText;
   paragraphs: LocalizedText[];
   bullets?: LocalizedText[];
+  highlights?: ProfileHighlight[];
+  /** 断定を避けるための注記（研究計画である、構想段階である など） */
+  note?: LocalizedText;
+  /** 見出しに添える色。要件 §4.4 のパレットから選ぶ */
+  accentColor?: string;
 };

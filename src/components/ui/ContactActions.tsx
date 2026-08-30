@@ -22,9 +22,12 @@ function mailto(locale: Locale, key: keyof typeof subjects) {
 export function ContactActions({
   locale,
   compact = false,
+  showSocials = true,
 }: {
   locale: Locale;
   compact?: boolean;
+  /** SNSを別セクションで出すページ（/profile）では false にして重複を避ける */
+  showSocials?: boolean;
 }) {
   const actions: { key: keyof typeof subjects; label: string }[] = [
     { key: "general", label: t(ui.startConversation, locale) },
@@ -73,7 +76,7 @@ export function ContactActions({
         </a>
       </p>
 
-      {publishedSocials.length > 0 ? (
+      {showSocials && publishedSocials.length > 0 ? (
         <ul className="mt-3 flex flex-wrap gap-4">
           {publishedSocials.map((social) => (
             <li key={social.id}>
